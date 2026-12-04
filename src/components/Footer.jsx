@@ -80,6 +80,24 @@ function Footer() {
             />
           </a>
         </Tilt>
+        <Tilt
+          tiltMaxAngleX={50}
+          tiltMaxAngleY={50}
+          scale={1}
+          transitionSpeed={450}
+        >
+          <a
+            href="https://peerlist.io/ayushagarwal15"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Peerlist profile"
+            title="Peerlist"
+          >
+            <span className="w-11 h-11 rounded-full bg-[#00aa45] text-white font-black text-[22px] flex items-center justify-center">
+              P
+            </span>
+          </a>
+        </Tilt>
       </div>
     </footer>
   );
