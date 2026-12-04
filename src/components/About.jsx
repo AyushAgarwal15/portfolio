@@ -30,7 +30,9 @@ const About = () => {
           variants={fadeIn("", "", 0.1, 1)}
           src={about.img}
           className="w-full md:w-[40%] lg:w-[22%] rounded-[10%]"
-          alt="my-image"
+          alt="Portrait of Ayush Agarwal"
+          loading="lazy"
+          decoding="async"
         />
       </div>
 
