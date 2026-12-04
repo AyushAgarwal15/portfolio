@@ -36,7 +36,7 @@ const Contact = () => {
   };
 
   const validateForm = () => {
-    const newErrors = { name: "", message: "" };
+    const newErrors = { name: "", email: "", message: "" };
     let isValid = true;
 
     // Regular expression to match special characters
@@ -116,11 +116,12 @@ const Contact = () => {
         },
         (error) => {
           setLoading(false);
-          console.error(error);
+          console.error("EmailJS send failed:", error?.status, error?.text || error);
 
           setToast({
             isVisible: true,
-            message: "Ahh, something went wrong. Please try again.",
+            message:
+              "Sorry, your message could not be sent. Please try again later or email me directly at ayushagarwal8126@gmail.com.",
             type: "error",
           });
         }
@@ -138,6 +139,7 @@ const Contact = () => {
       <Toast
         message={toast.message}
         type={toast.type}
+        duration={toast.type === "error" ? 10000 : 4000}
         isVisible={toast.isVisible}
         onClose={() => setToast((prev) => ({ ...prev, isVisible: false }))}
       />
