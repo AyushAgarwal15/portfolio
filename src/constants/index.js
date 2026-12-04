@@ -220,12 +220,13 @@ const worksText = `Three live projects with source code and demos. Together they
 
 const projects = [
   {
+    slug: "quickshow",
     name: "QuickShow",
     role: "Personal project - design, build and deploy (full-stack)",
     description:
       "A movie ticket booking app where users browse movies, pick seats and pay with Stripe, and admins manage everything from one dashboard.",
     highlights: [
-      "Real-time seat selection and Stripe Checkout for payments.",
+      "Interactive seat selection with a server-side availability check, and Stripe Checkout payments confirmed by a signed webhook.",
       "JWT authentication with a role-based admin dashboard for movies, shows, users and bookings.",
       "My Bookings and Favorites pages for users.",
     ],
@@ -243,6 +244,7 @@ const projects = [
     live_link: "https://quick-show-zuez.vercel.app/",
   },
   {
+    slug: "hirix",
     name: "Hirix",
     role: "Personal project - design, build and deploy",
     description:
@@ -264,20 +266,22 @@ const projects = [
     live_link: "https://hirix.vercel.app/",
   },
   {
+    slug: "sumit",
     name: "SumIt",
     role: "Personal project - design, build and deploy",
     description:
       "An AI article and PDF summariser that turns long content into short, clear summaries.",
     highlights: [
-      "Summarises article URLs and PDFs with an LLM (OpenAI API).",
-      "Searchable history with one-click re-summarise, copy and share.",
+      "Summarises article URLs and PDFs through a summarization API (RapidAPI); PDF text is extracted in the browser with pdf.js.",
+      "History of recent summaries with one-click re-summarise, copy and share.",
       "Redux Toolkit with RTK Query for API calls and caching; fully responsive.",
     ],
     tags: [
       { name: "react", color: "blue-text-gradient" },
       { name: "typescript", color: "green-text-gradient" },
       { name: "redux-toolkit", color: "pink-text-gradient" },
-      { name: "openai-api", color: "orange-text-gradient" },
+      { name: "rapidapi", color: "orange-text-gradient" },
+      { name: "pdf.js", color: "pink-text-gradient" },
       { name: "framer-motion", color: "blue-text-gradient" },
     ],
     image: sumit,

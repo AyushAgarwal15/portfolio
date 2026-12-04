@@ -13,6 +13,7 @@ module.exports = {
         "white-100": "rgb(var(--c-fg-soft) / <alpha-value>)",
         fg: "rgb(var(--c-fg) / <alpha-value>)",
         accent: "#915EFF",
+        "accent-text": "rgb(var(--c-accent-text) / <alpha-value>)",
       },
       boxShadow: {
         card: "0px 35px 120px -15px #211e35",

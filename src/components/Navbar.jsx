@@ -82,10 +82,13 @@ const Navbar = () => {
 
     window.addEventListener("scroll", handleScroll);
 
-    // Initial check
-    handleScroll();
+    // Initial check, after the first paint so it doesn't force an early layout
+    const frame = requestAnimationFrame(handleScroll);
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
@@ -114,8 +117,8 @@ const Navbar = () => {
         <ul className="list-none hidden xl:flex flex-row gap-10 items-center">
           {navLinks.map((nav) =>
             nav.id === "resume" ? (
+              <li key={nav.id} className="list-none">
               <a
-                key={nav.id}
                 target="_blank"
                 href="https://drive.google.com/file/d/1CjfFnBdX2yn8OaYVqnbqCUSYUKYeS9KK/view?usp=drive_link"
                 className="relative group"
@@ -139,6 +142,7 @@ const Navbar = () => {
                   </svg>
                 </span>
               </a>
+              </li>
             ) : (
               <li
                 key={nav.id}
@@ -147,7 +151,7 @@ const Navbar = () => {
                 } hover:text-fg text-[18px] font-medium cursor-pointer`}
                 onClick={() => setActive(nav.title)}
               >
-                <a href={`#${nav.id}`}>{nav.title}</a>
+                <a href={`/#${nav.id}`}>{nav.title}</a>
               </li>
             )
           )}
@@ -173,8 +177,8 @@ const Navbar = () => {
             <ul className="list-none flex justify-center items-center flex-1 flex-col gap-4 w-full">
               {navLinks.map((nav) =>
                 nav.id === "resume" ? (
+                  <li key={nav.id} className="list-none">
                   <a
-                    key={nav.id}
                     target="_blank"
                     href="https://drive.google.com/file/d/1CjfFnBdX2yn8OaYVqnbqCUSYUKYeS9KK/view?usp=drive_link"
                     className="relative inline-flex items-center px-5 py-2 font-semibold text-white bg-gradient-to-r from-violet-500 to-fuchsia-500 rounded-full shadow-[0_0_10px_rgba(167,139,250,0.3)] transition-all duration-300 ease-in-out hover:shadow-[0_0_15px_rgba(167,139,250,0.5)] hover:scale-105"
@@ -195,6 +199,7 @@ const Navbar = () => {
                       />
                     </svg>
                   </a>
+                  </li>
                 ) : (
                   <li
                     key={nav.id}
@@ -206,7 +211,7 @@ const Navbar = () => {
                       setActive(nav.title);
                     }}
                   >
-                    <a href={`#${nav.id}`}>{nav.title}</a>
+                    <a href={`/#${nav.id}`}>{nav.title}</a>
                   </li>
                 )
               )}

@@ -59,18 +59,18 @@ const Hero = () => {
         <div>
           <h1 className={`${styles.heroHeadText} text-fg`}>
             Hi 🙋‍♂️ <br className="block lg:hidden" /> I'm{" "}
-            <span className="text-[#915EFF]">Ayush</span>
+            <span className="text-accent-text">Ayush</span>
           </h1>
           {/* Animated rotating roles */}
           <p className="mt-2 text-white-100 text-[20px] sm:text-[22px] lg:text-[25px] leading-snug">
             A&nbsp;
             <span
-              className="text-[#915EFF] hidden sm:inline-block"
+              className="text-accent-text hidden sm:inline-block"
             >
               {roles[roleIndex].substring(0, charIndex)}
             </span>
             <span
-              className="text-[#915EFF] inline-block sm:hidden"
+              className="text-accent-text inline-block sm:hidden"
               style={{ minWidth: "min(100%, 14rem)" }}
             >
               {roles[roleIndex].substring(0, charIndex)}
@@ -84,7 +84,7 @@ const Hero = () => {
           <div className="mt-6 flex flex-wrap gap-3 pointer-events-auto w-fit">
             <a
               href="#contact"
-              className="bg-[#915EFF] hover:bg-[#7d4de8] transition-colors py-3 px-6 rounded-xl text-white font-bold text-[15px]"
+              className="bg-[#7c4dff] hover:bg-[#6a3de8] transition-colors py-3 px-6 rounded-xl text-white font-bold text-[15px]"
             >
               Contact me
             </a>
@@ -108,26 +108,18 @@ const Hero = () => {
         // Lightweight still image for phones, slow connections and reduced-motion users
         <div className="w-full flex justify-center px-4 pb-10 hero-fade-in">
           <img
-            src="/hero-desk.jpg"
+            src="/hero-desk.webp"
             alt="A developer desk with a monitor showing code"
             width="880"
             height="340"
-            className="poster-dark w-full max-w-3xl h-auto rounded-2xl"
+            className="w-full max-w-3xl h-auto"
             fetchpriority="high"
-          />
-          <img
-            src="/hero-desk-light.jpg"
-            alt=""
-            aria-hidden="true"
-            width="880"
-            height="340"
-            className="poster-light w-full max-w-3xl h-auto rounded-2xl"
           />
         </div>
       )}
 
       <div className="absolute xs:bottom-10 bottom-32 w-full lg:flex justify-center items-center hidden ">
-        <a href="#about">
+        <a href="#about" aria-label="Scroll down to the About section">
           <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
             <motion.div
               animate={{

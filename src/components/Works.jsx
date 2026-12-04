@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Tilt from "react-parallax-tilt";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 import { styles } from "../styles";
 import { github } from "../assets";
@@ -11,6 +12,7 @@ import { fadeIn, textVariant } from "../utils/motion";
 
 const ProjectCard = ({
   index,
+  slug,
   name,
   role,
   description,
@@ -43,7 +45,7 @@ const ProjectCard = ({
           <img
             src={image}
             alt="project_image"
-            className="w-full h-full object-fit rounded-2xl"
+            className="w-full h-full object-cover object-top rounded-2xl"
           />
         </div>
 
@@ -74,7 +76,7 @@ const ProjectCard = ({
             </div>
           </div>
           {role && (
-            <p className="mx-3 text-[#915EFF] text-[12px] font-semibold uppercase tracking-wide">
+            <p className="mx-3 text-accent-text text-[12px] font-semibold uppercase tracking-wide">
               {role}
             </p>
           )}
@@ -89,6 +91,15 @@ const ProjectCard = ({
             </ul>
           )}
         </div>
+
+        {slug && (
+          <Link
+            to={`/projects/${slug}`}
+            className="mt-4 inline-flex items-center gap-1 text-accent-text hover:text-fg text-[14px] font-semibold"
+          >
+            Read the case study <span aria-hidden="true">&rarr;</span>
+          </Link>
+        )}
 
         <div className="mt-4 flex flex-wrap gap-2">
           {tags.map((tag) => (

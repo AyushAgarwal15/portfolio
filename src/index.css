@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -24,6 +22,7 @@
   --c-fg: 255 255 255;
   --c-fg-soft: 243 243 243;
   --c-card-border: 145 94 255;
+  --c-accent-text: 145 94 255;
   color-scheme: dark;
 }
 
@@ -36,6 +35,7 @@
   --c-fg: 21 16 48;
   --c-fg-soft: 44 38 78;
   --c-card-border: 145 94 255;
+  --c-accent-text: 105 55 215;
   color-scheme: light;
 }
 
@@ -79,8 +79,13 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("./assets/herobg.jpg") center / cover no-repeat;
+  background: url("./assets/herobg-sm.jpg") center / cover no-repeat;
   pointer-events: none;
+}
+@media (min-width: 768px) {
+  .hero-bg::before {
+    background-image: url("./assets/herobg.jpg");
+  }
 }
 [data-theme="light"] .hero-bg::before {
   /* flip the dark pattern into a soft light one */
@@ -99,10 +104,6 @@ body {
 /* White-glyph icons turn dark on the light theme */
 [data-theme="light"] .icon-invert-light { filter: invert(1); }
 
-/* Still hero image: one version per theme */
-.poster-light { display: none; }
-[data-theme="light"] .poster-light { display: block; }
-[data-theme="light"] .poster-dark { display: none; }
 
 /* Menu icons are white SVGs; darken them on the light navbar */
 [data-theme="light"] .menu-icon {

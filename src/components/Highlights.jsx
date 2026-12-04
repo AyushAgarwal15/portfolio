@@ -9,7 +9,7 @@ const Highlights = () => (
           key={stat.label}
           className="bg-tertiary rounded-2xl px-5 py-6 text-center border border-[#915EFF]/20"
         >
-          <p className="text-[#915EFF] font-black text-[32px] sm:text-[40px] leading-none">
+          <p className="text-accent-text font-black text-[32px] sm:text-[40px] leading-none">
             {stat.value}
           </p>
           <p className="mt-3 text-secondary text-[13px] sm:text-[15px] leading-snug">

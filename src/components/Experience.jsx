@@ -95,7 +95,7 @@ const ExperienceCard = ({ experience }) => {
       date={
         <div className="flex flex-col">
           <span>{experience.date}</span>
-          <span className="text-[#915EFF] font-semibold mt-1">({duration})</span>
+          <span className="text-accent-text font-semibold mt-1">({duration})</span>
         </div>
       }
       iconStyle={{ background: experience.iconBg }}
@@ -122,7 +122,7 @@ const ExperienceCard = ({ experience }) => {
           {experience.company_name}
         </p>
         {/* Duration badge inside card for mobile visibility */}
-        <span className="inline-block mt-2 px-3 py-1 bg-[#915EFF]/20 text-[#915EFF] text-[13px] font-medium rounded-full lg:hidden">
+        <span className="inline-block mt-2 px-3 py-1 bg-[#915EFF]/20 text-accent-text text-[13px] font-medium rounded-full lg:hidden">
           {duration}
         </span>
       </div>
@@ -168,7 +168,7 @@ const Experience = () => {
           <div className="flex justify-center mt-4">
             <div className="px-6 py-3 bg-gradient-to-r from-[#915EFF]/20 to-[#00cea8]/20 border border-[#915EFF]/30 rounded-full">
               <span className="text-fg text-[16px]">Total Experience: </span>
-              <span className="text-[#915EFF] font-bold text-[18px]">{totalExperience}</span>
+              <span className="text-accent-text font-bold text-[18px]">{totalExperience}</span>
             </div>
           </div>
         </div>
@@ -184,7 +184,7 @@ const Experience = () => {
           <div className="flex justify-center mt-4">
             <div className="px-6 py-3 bg-gradient-to-r from-[#915EFF]/20 to-[#00cea8]/20 border border-[#915EFF]/30 rounded-full">
               <span className="text-fg text-[16px]">Total Experience: </span>
-              <span className="text-[#915EFF] font-bold text-[18px]">{totalExperience}</span>
+              <span className="text-accent-text font-bold text-[18px]">{totalExperience}</span>
             </div>
           </div>
         </motion.div>
