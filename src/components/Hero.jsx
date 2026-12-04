@@ -57,7 +57,7 @@ const Hero = () => {
         </div>
 
         <div>
-          <h1 className={`${styles.heroHeadText} text-white`}>
+          <h1 className={`${styles.heroHeadText} text-fg`}>
             Hi 🙋‍♂️ <br className="block lg:hidden" /> I'm{" "}
             <span className="text-[#915EFF]">Ayush</span>
           </h1>
@@ -92,7 +92,7 @@ const Hero = () => {
               href={resumeLink}
               target="_blank"
               rel="noreferrer"
-              className="border border-[#915EFF] hover:bg-[#915EFF]/10 transition-colors py-3 px-6 rounded-xl text-white font-bold text-[15px]"
+              className="border border-[#915EFF] hover:bg-[#915EFF]/10 transition-colors py-3 px-6 rounded-xl text-fg font-bold text-[15px]"
             >
               View resume
             </a>
@@ -112,8 +112,16 @@ const Hero = () => {
             alt="A developer desk with a monitor showing code"
             width="880"
             height="340"
-            className="w-full max-w-3xl h-auto rounded-2xl"
+            className="poster-dark w-full max-w-3xl h-auto rounded-2xl"
             fetchpriority="high"
+          />
+          <img
+            src="/hero-desk-light.jpg"
+            alt=""
+            aria-hidden="true"
+            width="880"
+            height="340"
+            className="poster-light w-full max-w-3xl h-auto rounded-2xl"
           />
         </div>
       )}

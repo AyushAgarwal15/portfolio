@@ -67,8 +67,45 @@ body {
 [data-theme="light"] .prio-urgent { color: #92400e; }
 [data-theme="light"] .prio-stat { color: #991b1b; }
 
+
+/* ---------- Hero background (follows the theme) ---------- */
+.hero-bg {
+  position: relative;
+  isolation: isolate;
+  background-color: rgb(var(--c-primary));
+}
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("./assets/herobg.jpg") center / cover no-repeat;
+  pointer-events: none;
+}
+[data-theme="light"] .hero-bg::before {
+  /* flip the dark pattern into a soft light one */
+  filter: invert(1) hue-rotate(180deg) saturate(0.85);
+  opacity: 0.8;
+}
+[data-theme="light"] .hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(60% 55% at 72% 38%, rgb(145 94 255 / 0.16), transparent 70%);
+}
+
+/* White-glyph icons turn dark on the light theme */
+[data-theme="light"] .icon-invert-light { filter: invert(1); }
+
+/* Still hero image: one version per theme */
+.poster-light { display: none; }
+[data-theme="light"] .poster-light { display: block; }
+[data-theme="light"] .poster-dark { display: none; }
+
 /* Menu icons are white SVGs; darken them on the light navbar */
-[data-theme="light"] nav:not([data-theme="dark"]) .menu-icon {
+[data-theme="light"] .menu-icon {
   filter: invert(1);
 }
 

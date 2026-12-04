@@ -3,7 +3,7 @@ import Tilt from "react-parallax-tilt";
 
 function Footer() {
   return (
-    <footer className="bg-primary flex flex-col md:flex-row items-center justify-center md:justify-around py-4 gap-4 flex-wrap shadow-lg shadow-white">
+    <footer className="bg-primary flex flex-col md:flex-row items-center justify-center md:justify-around py-4 gap-4 flex-wrap border-t border-[#915EFF]/20">
       <p className="text-base text-secondary text-center">
         &copy; {new Date().getFullYear()} Ayush Agarwal. All rights reserved.
       </p>
@@ -59,7 +59,7 @@ function Footer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img src={github} alt="github" className="w-11 h-11" />
+            <img src={github} alt="github" className="icon-invert-light w-11 h-11" />
           </a>
         </Tilt>
         <Tilt

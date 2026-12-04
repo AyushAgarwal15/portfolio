@@ -90,9 +90,6 @@ const Navbar = () => {
 
   return (
     <nav
-      // Over the dark hero the nav always uses the dark palette; once the page
-      // scrolls it follows the chosen theme.
-      data-theme={scrolled ? undefined : "dark"}
       className={`${
         styles.paddingX
       } w-full flex items-center py-5 fixed top-0 z-20 transition-colors duration-300 ${
@@ -169,10 +166,9 @@ const Navbar = () => {
           />
 
           <div
-            data-theme="dark"
             className={`${
               !toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
+            } p-6 bg-tertiary border border-[#915EFF]/25 shadow-xl absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
           >
             <ul className="list-none flex justify-center items-center flex-1 flex-col gap-4 w-full">
               {navLinks.map((nav) =>
@@ -203,7 +199,7 @@ const Navbar = () => {
                   <li
                     key={nav.id}
                     className={`font-poppins font-medium cursor-pointer text-[16px] ${
-                      active === nav.title ? "text-white" : "text-secondary"
+                      active === nav.title ? "text-fg" : "text-secondary"
                     } text-center`}
                     onClick={() => {
                       setToggle(!toggle);

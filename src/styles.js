@@ -4,7 +4,7 @@ const styles = {
   padding: "sm:px-16 px-6 sm:py-16 py-10",
 
   heroHeadText:
-    "font-black text-white sm:text-[75px] text-[55px] lg:leading-[98px] mt-2",
+    "font-black text-fg sm:text-[75px] text-[55px] lg:leading-[98px] mt-2",
   heroSubText:
     "text-[#dfd9ff] font-medium lg:text-[25px] text-[35px] lg:leading-[40px]",
 

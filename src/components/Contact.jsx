@@ -157,44 +157,44 @@ const Contact = () => {
           className="mt-12 flex flex-col gap-8"
         >
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">*Your Name</span>
+            <span className="text-fg font-medium mb-4">*Your Name</span>
             <input
               type="text"
               name="name"
               value={form.name}
               onChange={handleChange}
               placeholder="What's your good name?"
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
+              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-fg rounded-lg outline-none border-none font-medium"
             />
             {errors.name && (
               <p className="text-red-500 text-lg">{errors.name}</p>
             )}
           </label>
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">*Your email</span>
+            <span className="text-fg font-medium mb-4">*Your email</span>
             <input
               type="text"
               name="email"
               value={form.email}
               onChange={handleChange}
               placeholder="What's your web address?"
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
+              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-fg rounded-lg outline-none border-none font-medium"
             />
             {errors.email && (
               <p className="text-red-500 text-lg">{errors.email}</p>
             )}
           </label>
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">*Your Message</span>
+            <span className="text-fg font-medium mb-4">*Your Message</span>
             <textarea
               rows={7}
               name="message"
               value={form.message}
               onChange={handleChange}
               placeholder="What you want to say?"
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium resize-none overflow-y-auto"
+              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-fg rounded-lg outline-none border-none font-medium resize-none overflow-y-auto"
             />
-            <p className="text-white text-sm w-full text-right mt-4">
+            <p className="text-fg text-sm w-full text-right mt-4">
               {form.message.length}/1000 characters left.
             </p>
             {errors.message && (
@@ -211,7 +211,7 @@ const Contact = () => {
             {" "}
             <button
               type="submit"
-              className="bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary"
+              className="bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-fg font-bold shadow-md shadow-primary"
             >
               {loading ? "Sending..." : "Send"}
             </button>
