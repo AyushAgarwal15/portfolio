@@ -11,6 +11,7 @@ import {
   Works,
 } from "../components";
 import Footer from "../components/Footer";
+import LinkedInSection from "../components/LinkedInSection";
 import OnVisible from "../components/OnVisible";
 
 const Demo = lazy(() => import("../components/Demo"));
@@ -27,6 +28,7 @@ const BelowFold = () => (
       </Suspense>
     </OnVisible>
     <HowIWork />
+    <LinkedInSection />
     <Tech />
     <Works />
     <Education />
