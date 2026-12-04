@@ -2,16 +2,12 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 import { styles } from "../styles";
+import { heroRoles, resumeLink } from "../constants";
 import { ComputerCanvas } from "./canvas";
 
 const Hero = () => {
   // Roles to cycle through in the hero section (order matters)
-  const roles = [
-    "Software Engineer",
-    "Frontend Developer",
-    "Full Stack Developer",
-    "Freelancer",
-  ];
+  const roles = heroRoles;
 
   const maxRoleLength = Math.max(...roles.map((r) => r.length));
 
@@ -69,8 +65,28 @@ const Hero = () => {
             >
               {roles[roleIndex].substring(0, charIndex)}
             </span>
-            &nbsp;– thinking beyond what AI 🤖 can automate.
+            &nbsp;– building fast, reliable products for 150+ hospitals.
           </p>
+          <p className="mt-3 text-secondary text-[15px] sm:text-[17px] max-w-2xl">
+            3 years with React, Next.js and TypeScript. Open to remote and
+            senior-track frontend roles.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="#contact"
+              className="bg-[#915EFF] hover:bg-[#7d4de8] transition-colors py-3 px-6 rounded-xl text-white font-bold text-[15px]"
+            >
+              Contact me
+            </a>
+            <a
+              href={resumeLink}
+              target="_blank"
+              rel="noreferrer"
+              className="border border-[#915EFF] hover:bg-[#915EFF]/10 transition-colors py-3 px-6 rounded-xl text-white font-bold text-[15px]"
+            >
+              View resume
+            </a>
+          </div>
         </div>
       </div>
 

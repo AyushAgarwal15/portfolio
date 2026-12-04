@@ -23,6 +23,9 @@ import {
   backend,
 } from "../assets";
 
+export const resumeLink =
+  "https://drive.google.com/file/d/1CjfFnBdX2yn8OaYVqnbqCUSYUKYeS9KK/view?usp=drive_link";
+
 export const navLinks = [
   {
     id: "about",
@@ -54,155 +57,186 @@ export const navLinks = [
   },
 ];
 
+// Roles that cycle in the hero typewriter
+const heroRoles = [
+  "Frontend Engineer",
+  "React & Next.js Developer",
+  "Healthcare Product Engineer",
+];
+
 const services = [
   {
-    title: "Software Engineer",
-    icon: creator,
-  },
-  {
-    title: "Frontend Developer",
+    title: "Frontend Engineering",
     icon: web,
   },
   {
-    title: "Full Stack Developer",
+    title: "Data-heavy Dashboards",
+    icon: creator,
+  },
+  {
+    title: "Working Backend (Node, MongoDB)",
     icon: backend,
   },
- 
 ];
 
 const about = {
   intro:
-    "I'm a Software Engineer with 2 years of experience building fast, responsive, and user-centric web applications using React.js, Next.js, TypeScript and Tailwind CSS. I focus on writing clean, readable, and scalable code, always thinking about performance, reusability, and maintainability. Currently seeking Frontend / Full Stack Developer roles where I can contribute strong technical skills and grow with a collaborative team🌱.",
+    "I'm a Frontend Engineer with 3 years of experience building production React, Next.js and TypeScript applications for M9 Health, a healthcare platform used by 150+ hospitals and diagnostic centres. I specialise in data-heavy interfaces (including a dashboard that handles 10,000+ patient records), clear client and server data architecture with Redux Toolkit and React Query, and Core Web Vitals performance. I lead features end to end in a small product team, review code and have mentored a frontend intern. I'm open to remote and senior-track frontend roles.",
   img: myImg,
 };
 
+const stats = [
+  { value: "3 yrs", label: "Frontend experience" },
+  { value: "150+", label: "Hospitals using the platform I build for" },
+  { value: "10,000+", label: "Patient records in one dashboard I built" },
+  { value: "3", label: "Live projects with source code" },
+];
+
+const howIWork = [
+  {
+    title: "Ownership",
+    text: "I take features from API integration and UI to deployment, working closely with designers, backend engineers and product managers.",
+  },
+  {
+    title: "Code quality",
+    text: "I review teammates' pull requests regularly and have mentored a frontend intern.",
+  },
+  {
+    title: "Performance & UX",
+    text: "Core Web Vitals, code splitting, lazy loading and React Query caching keep data-heavy screens fast and reliable.",
+  },
+  {
+    title: "Testing & accessibility",
+    text: "I use Jest and React Testing Library for unit tests and build with semantic, accessible markup.",
+  },
+  {
+    title: "AI-assisted development",
+    text: "I use AI coding assistants daily to move faster on delivery, debugging and tests, and I review everything before it ships.",
+  },
+];
+
+// Icon balls (3D) shown in the Skills section
 const technologies = [
+  { name: "HTML", icon: html },
+  { name: "CSS", icon: css },
+  { name: "JavaScript", icon: javascript },
+  { name: "TypeScript", icon: typescript },
+  { name: "React", icon: reactjs },
+  { name: "Next.js", icon: nextjs },
+  { name: "Redux Toolkit", icon: redux },
+  { name: "React Query", icon: reactQuery },
+  { name: "Tailwind CSS", icon: tailwind },
+  { name: "Node.js", icon: nodejs },
+  { name: "Express", icon: express },
+  { name: "MongoDB", icon: mongodb },
+  { name: "Git", icon: git },
+  { name: "Figma", icon: figma },
+];
+
+// Grouped skills shown as chips under the icons
+const skillGroups = [
   {
-    name: "HTML",
-    icon: html,
+    title: "Languages",
+    items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"],
   },
   {
-    name: "CSS",
-    icon: css,
+    title: "Frontend",
+    items: [
+      "React",
+      "Next.js (SSR/SSG)",
+      "Redux Toolkit",
+      "React Query (TanStack)",
+      "Context API",
+      "Tailwind CSS",
+      "Framer Motion",
+      "React Hook Form",
+    ],
   },
   {
-    name: "JavaScript",
-    icon: javascript,
+    title: "Quality & performance",
+    items: [
+      "Core Web Vitals",
+      "Code splitting & lazy loading",
+      "Responsive UI",
+      "Accessibility (semantic HTML, WCAG basics)",
+      "Unit testing (Jest, React Testing Library)",
+    ],
   },
   {
-    name: "TypeScript",
-    icon: typescript,
+    title: "Backend (working)",
+    items: ["Node.js", "Express", "MongoDB", "REST APIs", "JWT auth", "Supabase"],
   },
   {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Next JS",
-    icon: nextjs,
-  },
-  {
-    name: "Redux",
-    icon: redux,
-  },
-  {
-    name: "React Query",
-    icon: reactQuery,
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "Express.js",
-    icon: express,
-  },
-  {
-    name: "Node.js",
-    icon: nodejs,
-  },
-  {
-    name: "git",
-    icon: git,
-  },
-  {
-    name: "figma",
-    icon: figma,
+    title: "Tools",
+    items: [
+      "Git & GitHub",
+      "Vite",
+      "Vercel (CI/CD)",
+      "Postman",
+      "Figma",
+      "Agile/Scrum",
+      "AI-assisted development (Cursor, GitHub Copilot, Claude)",
+    ],
   },
 ];
 
 const experiences = [
   {
-    title: "Software Engineer",
-    company_name: "Mile9 (A Product Based Tech Startup)",
+    title: "Associate Software Engineer (Frontend)",
+    company_name: "Mile9 Solutions (Healthcare & retail software)",
     icon: mile9,
     iconBg: "#E6DEDD",
     date: "Mar 2024 - Present",
     company_link: "https://mile9.io/",
     points: [
-      "Portfolio Development: Built a responsive company portfolio website with Next.js, improving Core Web Vitals and boosting user interaction by 35%.",
-      "Code Optimization: Refactored React components and implemented Redux/React Query for efficient state management, reducing the codebase by 40% and improving load time by 35%. ",
-      "Feature Enhancement: Delivered core healthcare features, including a patient details modal (replacing a slower slider and improving speed by 70–80%), billing forms, report comments, and advanced data filters, resulting in a 40–50% overall functionality boost.",
-      "Dashboard Development: Designed and developed a comprehensive hospital dashboard to manage 10,000+ patient records efficiently, improving user experience and reducing retrieval time by 40%.",
-      "Tech Stack: HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Redux, React Query, Tailwind CSS, Git & Github.",
+      "Context: M9 Health is a radiology and diagnostics platform used by 150+ hospitals. I work in a small product team (under 10 people).",
+      "Ownership: Led frontend delivery of several key product features, owning each from API integration and UI to deployment.",
+      "Dashboard: Built a hospital dashboard for browsing and managing 10,000+ patient records with advanced search, multi-field filtering and pagination, cutting patient data retrieval time by 40%.",
+      "State & data: Introduced React Query and Redux Toolkit for caching server data and managing global state, and refactored shared components - about 40% less frontend code and about 35% faster page loads.",
+      "Healthcare modules: Shipped patient management, billing workflows, report comments and dynamic forms. Replaced a slider-based patient viewer with a modal flow, cutting navigation time by about 70%.",
+      "Company website: Designed and deployed the company website in Next.js, improving Core Web Vitals through image optimisation, lazy loading and code splitting.",
+      "APIs: Integrated REST APIs with Axios and React Query, handling loading and error states, caching and retries.",
+      "Team: Review teammates' pull requests regularly and mentored a frontend intern.",
+      "AI-assisted workflow: Use AI coding assistants daily to speed up feature delivery, debugging and test writing, reviewing generated code before it ships.",
+      "Tech stack: HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Redux Toolkit, React Query, Tailwind CSS, Git & GitHub.",
     ],
   },
   {
     title: "Frontend Developer Intern",
-    company_name: "Mile9 (A Product Based Tech Startup)",
+    company_name: "Mile9 Solutions (Healthcare & retail software)",
     icon: mile9,
     iconBg: "#E6DEDD",
     date: "Oct 2023 - Feb 2024",
     company_link: "https://mile9.io/",
     points: [
-      "Developed Core Features: Contributed extensively during internship by developing 10+ key features, resolving 100+ bugs, and gaining a comprehensive understanding of the system architecture and workflow, resulting in a 40–50% improvement in overall system performance and user efficiency.",
-      "Bug Resolution & Testing: Ensured a seamless user experience by conducting rigorous debugging and QA testing, reducing bugs by 40% and enhancing overall application stability.",
-      "Tech Stack: HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Redux, React Query, Tailwind CSS, Git & Github.",
+      "Delivered 10+ production features across patient management, reporting and admin workflows in Agile sprints.",
+      "Resolved 100+ frontend issues through debugging and testing, improving stability of core flows.",
+      "Tech stack: HTML, CSS, JavaScript, TypeScript, React.js, Redux, React Query, Tailwind CSS, Git & GitHub.",
     ],
   },
 ];
 
-const worksText = `In addition to my work experience, the following projects showcase my skills through real-world applications. Each project includes a brief description along with links to the code and live demos. They highlight my ability to solve complex problems, adapt to various technologies, and deliver effective, user-focused solutions.`;
+const worksText = `Three live projects with source code and demos. Together they show how I structure data, state and UI, from a Stripe-powered booking app to a hiring portal and an AI summariser.`;
 
 const projects = [
   {
-    name: "Quickshow",
+    name: "QuickShow",
+    role: "Personal project - design, build and deploy (full-stack)",
     description:
-      "QuickShow is a movie ticket booking application that enables users to browse movies, select seats, and complete bookings with a seamless Stripe-powered checkout experience, accompanied by an admin dashboard. Key Features - Movie Listings, Seat Selection, Stripe Checkout, My Bookings, Favorites Page, and a robust Admin Dashboard to manage movies, shows, users, and bookings.",
+      "A movie ticket booking app where users browse movies, pick seats and pay with Stripe, and admins manage everything from one dashboard.",
+    highlights: [
+      "Real-time seat selection and Stripe Checkout for payments.",
+      "JWT authentication with a role-based admin dashboard for movies, shows, users and bookings.",
+      "My Bookings and Favorites pages for users.",
+    ],
     tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "stripe",
-        color: "orange-text-gradient",
-      },
-      {
-        name: "nodejs",
-        color: "green-text-gradient",
-      },
-      {
-        name: "express",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "mongodb",
-        color: "orange-text-gradient",
-      },
-      {
-        name: "jwt",
-        color: "pink-text-gradient",
-      },
-      
+      { name: "react", color: "blue-text-gradient" },
+      { name: "tailwind", color: "pink-text-gradient" },
+      { name: "stripe", color: "orange-text-gradient" },
+      { name: "nodejs", color: "green-text-gradient" },
+      { name: "express", color: "pink-text-gradient" },
+      { name: "mongodb", color: "orange-text-gradient" },
+      { name: "jwt", color: "pink-text-gradient" },
     ],
     image: quickshow,
     source_code_link: "https://github.com/AyushAgarwal15/QuickShow",
@@ -210,55 +244,41 @@ const projects = [
   },
   {
     name: "Hirix",
+    role: "Personal project - design, build and deploy",
     description:
-      "HIRIX is a modern job portal that connects job seekers with employers and helps employers find bright candidates. Key Features - Job Listing, Job Search & Filtering, Application Tracking, Saved Jobs, Post Jobs, Check Applicants etc",
+      "A job portal that connects job seekers and employers, with search, filtering and application tracking on one side and job posting on the other.",
+    highlights: [
+      "Job search and filtering, saved jobs and application tracking for candidates.",
+      "Employers can post jobs and review applicants.",
+      "Clerk for authentication, Supabase for data, React Hook Form for forms, and 20+ reusable UI components.",
+    ],
     tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "supabase",
-        color: "orange-text-gradient",
-      },
-      {
-        name: "Clerk",
-        color: "green-text-gradient",
-      },
-      {
-        name: "react-hook-form",
-        color: "pink-text-gradient",
-      },
+      { name: "react", color: "blue-text-gradient" },
+      { name: "tailwind", color: "pink-text-gradient" },
+      { name: "supabase", color: "orange-text-gradient" },
+      { name: "clerk", color: "green-text-gradient" },
+      { name: "react-hook-form", color: "pink-text-gradient" },
     ],
     image: hirix,
     source_code_link: "https://github.com/AyushAgarwal15/Hirix",
     live_link: "https://hirix.vercel.app/",
   },
   {
-    name: "SUMIT",
+    name: "SumIt",
+    role: "Personal project - design, build and deploy",
     description:
-      "An AI-powered article summarizer that transforms lengthy content into clear, concise summaries. Key features include real-time summarization, URL history, instant access to past summaries, one-click sharing, and more.",
+      "An AI article and PDF summariser that turns long content into short, clear summaries.",
+    highlights: [
+      "Summarises article URLs and PDFs with an LLM (OpenAI API).",
+      "Searchable history with one-click re-summarise, copy and share.",
+      "Redux Toolkit with RTK Query for API calls and caching; fully responsive.",
+    ],
     tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "redux",
-        color: "green-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "local-storage",
-        color: "orange-text-gradient",
-      },
+      { name: "react", color: "blue-text-gradient" },
+      { name: "typescript", color: "green-text-gradient" },
+      { name: "redux-toolkit", color: "pink-text-gradient" },
+      { name: "openai-api", color: "orange-text-gradient" },
+      { name: "framer-motion", color: "blue-text-gradient" },
     ],
     image: sumit,
     source_code_link: "https://github.com/AyushAgarwal15/SumIt",
@@ -273,13 +293,17 @@ const education = {
   duration: "2019 - 2023",
   score: "CGPA: 8.14/10",
   educationText:
-    "My academic journey equipped me with strong foundations in computer science, software engineering principles, and practical problem-solving skills that I leverage in my professional career.",
+    "Core computer science foundations, including algorithms, data structures and software engineering, that I apply every day in production work.",
 };
 
 export {
+  heroRoles,
   services,
   about,
+  stats,
+  howIWork,
   technologies,
+  skillGroups,
   experiences,
   worksText,
   projects,

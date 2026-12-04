@@ -18,7 +18,6 @@ import javascript from "./tech/javascript.png";
 import typescript from "./tech/typescript.png";
 import reactjs from "./tech/reactjs.png";
 import figma from "./tech/figma.png";
-import java from "./tech/java.png";
 import git from "./tech/git.png";
 import redux from "./tech/redux.png";
 import tailwind from "./tech/tailwind.png";
@@ -26,18 +25,15 @@ import reactQuery from "./tech/react-query.png";
 import mongodb from "./tech/mongodb.png";
 import express from "./tech/express.png";
 import nodejs from "./tech/nodejs.png";
-import mern from "./tech/mern.png";
 import nextjs from "./tech/nextjs.jpg";
-import quickshow from "./quickshow.png";
+import quickshow from "./quickshow.jpg";
 
 import mile9 from "./company/mile9.png";
 
 import myImg from "./my-image/my-image.png";
 
-import socialBond from "./social-bond.png";
-import devTinder from "./devtinder.png";
-import sumit from "./sumit.png";
-import hirix from "./hirix.png";
+import sumit from "./sumit.jpg";
+import hirix from "./hirix.jpg";
 
 export {
   logo,
@@ -55,7 +51,6 @@ export {
   phone,
   css,
   figma,
-  java,
   git,
   html,
   javascript,
@@ -63,17 +58,14 @@ export {
   redux,
   tailwind,
   typescript,
-  socialBond,
   sumit,
   hirix,
   reactQuery,
   mile9,
   myImg,
-  devTinder,
   mongodb,
   express,
   nodejs,
-  mern,
   nextjs,
   quickshow,
 };

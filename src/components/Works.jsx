@@ -12,7 +12,9 @@ import { fadeIn, textVariant } from "../utils/motion";
 const ProjectCard = ({
   index,
   name,
+  role,
   description,
+  highlights = [],
   tags,
   image,
   source_code_link,
@@ -35,7 +37,7 @@ const ProjectCard = ({
         tiltMaxAngleY={45}
         scale={1}
         transitionSpeed={450}
-        className="bg-tertiary p-5 rounded-2xl w-full max-w-[360px]"
+        className="bg-tertiary p-5 rounded-2xl w-full max-w-[380px]"
       >
         <div className="relative w-full h-[230px]">
           <img
@@ -71,7 +73,21 @@ const ProjectCard = ({
               </div>
             </div>
           </div>
+          {role && (
+            <p className="mx-3 text-[#915EFF] text-[12px] font-semibold uppercase tracking-wide">
+              {role}
+            </p>
+          )}
           <p className="mt-2 text-secondary text-[14px]">{description}</p>
+          {highlights.length > 0 && (
+            <ul className="mt-3 list-disc ml-5 space-y-1">
+              {highlights.map((point) => (
+                <li key={point} className="text-white-100 text-[13px] leading-[20px]">
+                  {point}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">

@@ -5,6 +5,8 @@ import {
   Contact,
   Experience,
   Hero,
+  Highlights,
+  HowIWork,
   Navbar,
   Tech,
   Works,
@@ -21,8 +23,10 @@ const App = () => {
           <Navbar />
           <Hero />
         </div>
+        <Highlights />
         <About />
         <Experience />
+        <HowIWork />
         <Tech />
         <Works />
         <Education />
