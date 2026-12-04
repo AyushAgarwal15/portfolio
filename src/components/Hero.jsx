@@ -39,7 +39,7 @@ const Hero = () => {
   return (
     <section className={`relative w-full min-h-screen lg:h-screen xl:h-auto mx-auto`}>
       <div
-        className={`lg:absolute inset-0 top-[100px] pt-[100px] lg:pt-0  max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5`}
+        className={`lg:absolute inset-0 top-[100px] pt-[100px] lg:pt-0  max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5 relative z-10 pointer-events-none`}
       >
         <div className="flex flex-col justify-center items-center mt-5">
           <div className="w-5 h-5 rounded-full bg-[#915EFF]" />
@@ -71,7 +71,7 @@ const Hero = () => {
             3 years with React, Next.js and TypeScript. Open to remote and
             senior-track frontend roles.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3 pointer-events-auto w-fit">
             <a
               href="#contact"
               className="bg-[#915EFF] hover:bg-[#7d4de8] transition-colors py-3 px-6 rounded-xl text-white font-bold text-[15px]"
