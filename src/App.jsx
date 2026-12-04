@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter } from "react-router-dom";
 
 import {
@@ -14,6 +15,10 @@ import {
   StarsCanvas,
 } from "./components";
 import Footer from "./components/Footer";
+import OnVisible from "./components/OnVisible";
+
+// The demo is code-split and only mounted when a visitor scrolls near it.
+const Demo = lazy(() => import("./components/Demo"));
 
 const App = () => {
   return (
@@ -33,6 +38,11 @@ const App = () => {
         <Highlights />
         <About />
         <Experience />
+        <OnVisible id="demo-anchor" minHeight={760}>
+          <Suspense fallback={null}>
+            <Demo />
+          </Suspense>
+        </OnVisible>
         <HowIWork />
         <Tech />
         <Works />
