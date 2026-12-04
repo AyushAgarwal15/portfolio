@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
+import Select from "./Select";
 import {
   generateStudies,
   MODALITY_OPTIONS,
@@ -142,6 +143,13 @@ const Demo = () => {
   );
   const visible = rows.slice(first, last);
 
+  // Rows actually on screen under the sticky header (updates while scrolling)
+  const rowsInView = Math.max(1, Math.floor(VIEW_HEIGHT / ROW_HEIGHT) - 1);
+  const rangeStart = rows.length
+    ? Math.min(topRow + 1, Math.max(1, rows.length - rowsInView + 1))
+    : 0;
+  const rangeEnd = Math.min(rows.length, rangeStart + rowsInView - 1);
+
   return (
     <>
       <motion.div variants={textVariant()}>
@@ -173,37 +181,25 @@ const Demo = () => {
             />
           </label>
 
-          <label className="flex flex-col gap-1.5">
-            <span className="text-fg text-[13px] font-medium">Status</span>
-            <select
-              value={status}
-              onChange={(e) => setStatus(e.target.value)}
-              className={controlClass}
-            >
-              <option value="">All statuses</option>
-              {STATUS_OPTIONS.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Select
+            label="Status"
+            value={status}
+            onChange={setStatus}
+            options={[
+              { value: "", label: "All statuses" },
+              ...STATUS_OPTIONS.map((v) => ({ value: v, label: v })),
+            ]}
+          />
 
-          <label className="flex flex-col gap-1.5">
-            <span className="text-fg text-[13px] font-medium">Modality</span>
-            <select
-              value={modality}
-              onChange={(e) => setModality(e.target.value)}
-              className={controlClass}
-            >
-              <option value="">All modalities</option>
-              {MODALITY_OPTIONS.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Select
+            label="Modality"
+            value={modality}
+            onChange={setModality}
+            options={[
+              { value: "", label: "All modalities" },
+              ...MODALITY_OPTIONS.map((v) => ({ value: v, label: v })),
+            ]}
+          />
 
           <button
             type="button"
@@ -334,9 +330,16 @@ const Demo = () => {
         </div>
 
         <p className="mt-3 text-secondary text-[12px]">
-          Rendered rows right now: {visible.length} of{" "}
-          {rows.length.toLocaleString("en-IN")}. Click a column heading to
-          sort; use the arrow keys or scroll to move through the list.
+          Viewing rows{" "}
+          <span className="text-fg font-semibold">
+            {rangeStart.toLocaleString("en-IN")}&ndash;
+            {rangeEnd.toLocaleString("en-IN")}
+          </span>{" "}
+          of {rows.length.toLocaleString("en-IN")} &middot; only{" "}
+          <span className="text-fg font-semibold">{visible.length}</span> rows
+          exist in the page at any time, and they are swapped as you scroll.
+          Click a column heading to sort; use the arrow keys or scroll to
+          move through the list.
         </p>
       </div>
     </>
