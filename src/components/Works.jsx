@@ -49,7 +49,7 @@ const ProjectCard = ({
 
         <div className="mt-5">
           <div className="flex justify-between m-3 card-img_hover flex-wrap">
-            <h3 className="text-white font-bold text-[24px]">{name}</h3>
+            <h3 className="text-fg font-bold text-[24px]">{name}</h3>
             <div className="flex items-center gap-2">
               <div
                 onClick={() => window.open(source_code_link, "_blank")}

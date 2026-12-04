@@ -30,7 +30,7 @@ import quickshow from "./quickshow.jpg";
 
 import mile9 from "./company/mile9.png";
 
-import myImg from "./my-image/my-image.png";
+import myImg from "./my-image/my-image.jpg";
 
 import sumit from "./sumit.jpg";
 import hirix from "./hirix.jpg";

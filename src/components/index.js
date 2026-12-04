@@ -9,7 +9,6 @@ import HowIWork from "./HowIWork";
 import Works from "./Works";
 import Education from "./Education";
 import Contact from "./Contact";
-import CanvasLoader from "./Loader";
 
 export {
   Hero,
@@ -22,7 +21,6 @@ export {
   Works,
   Education,
   Contact,
-  CanvasLoader,
   MenCanvas,
   BallCanvas,
   StarsCanvas,

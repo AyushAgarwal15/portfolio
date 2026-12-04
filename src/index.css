@@ -10,7 +10,61 @@
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
   scroll-behavior: smooth;
+}
+
+
+/* ---------- Theme tokens (RGB triplets so Tailwind alpha utilities work) ---------- */
+:root,
+[data-theme="dark"] {
+  --c-primary: 5 8 22;
+  --c-secondary: 170 166 195;
+  --c-tertiary: 21 16 48;
+  --c-black-100: 16 13 37;
+  --c-black-200: 9 3 37;
+  --c-fg: 255 255 255;
+  --c-fg-soft: 243 243 243;
+  --c-card-border: 145 94 255;
   color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --c-primary: 247 246 252;
+  --c-secondary: 84 80 108;
+  --c-tertiary: 255 255 255;
+  --c-black-100: 237 234 248;
+  --c-black-200: 237 234 248;
+  --c-fg: 21 16 48;
+  --c-fg-soft: 44 38 78;
+  --c-card-border: 145 94 255;
+  color-scheme: light;
+}
+
+body {
+  background: rgb(var(--c-primary));
+  color: rgb(var(--c-fg));
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Menu icons are white SVGs; darken them on the light navbar */
+[data-theme="light"] nav:not([data-theme="dark"]) .menu-icon {
+  filter: invert(1);
+}
+
+/* Timeline connector line follows the theme */
+.vertical-timeline::before {
+  background: rgb(var(--c-secondary) / 0.45) !important;
+}
+
+/* Hero 3D area fades in so the page never looks empty while models load */
+@keyframes heroFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hero-fade-in {
+  animation: heroFadeIn 0.9s ease-out 0.15s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-in { animation: none; }
 }
 
 /* Prevent unwanted horizontal scrolling on mobile */

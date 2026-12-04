@@ -19,10 +19,17 @@ const App = () => {
   return (
     <BrowserRouter>
       <div className="relative z-0 bg-primary">
-        <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-          <Navbar />
+        {/* Navbar sits outside the hero so it can follow the chosen theme once scrolled */}
+        <Navbar />
+
+        {/* The hero and the contact/footer area stay dark in both themes */}
+        <div
+          data-theme="dark"
+          className="bg-primary bg-hero-pattern bg-cover bg-no-repeat bg-center"
+        >
           <Hero />
         </div>
+
         <Highlights />
         <About />
         <Experience />
@@ -30,11 +37,14 @@ const App = () => {
         <Tech />
         <Works />
         <Education />
-        <div className="relative z-0">
-          <Contact />
-          <StarsCanvas />
+
+        <div data-theme="dark" className="bg-primary text-fg">
+          <div className="relative z-0">
+            <Contact />
+            <StarsCanvas />
+          </div>
+          <Footer />
         </div>
-        <Footer />
       </div>
     </BrowserRouter>
   );

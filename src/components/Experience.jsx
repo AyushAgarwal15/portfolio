@@ -86,10 +86,12 @@ const ExperienceCard = ({ experience }) => {
   return (
     <VerticalTimelineElement
       contentStyle={{
-        background: "#1d1836",
-        color: "#fff",
+        background: "rgb(var(--c-tertiary))",
+        color: "rgb(var(--c-fg))",
+        border: "1px solid rgb(var(--c-card-border) / 0.25)",
+        boxShadow: "0 8px 30px rgb(0 0 0 / 0.12)",
       }}
-      contentArrowStyle={{ borderRight: "7px solid  #232631" }}
+      contentArrowStyle={{ borderRight: "7px solid rgb(var(--c-tertiary))" }}
       date={
         <div className="flex flex-col">
           <span>{experience.date}</span>
@@ -111,7 +113,7 @@ const ExperienceCard = ({ experience }) => {
       }
     >
       <div>
-        <h3 className="text-white text-[24px] font-bold">{experience.title}</h3>
+        <h3 className="text-fg text-[24px] font-bold">{experience.title}</h3>
         <p
           onClick={() => window.open(experience.company_link, "_blank")}
           className="text-blue-300 text-[16px] font-semibold underline cursor-pointer"
@@ -165,7 +167,7 @@ const Experience = () => {
           {/* Total Experience Badge */}
           <div className="flex justify-center mt-4">
             <div className="px-6 py-3 bg-gradient-to-r from-[#915EFF]/20 to-[#00cea8]/20 border border-[#915EFF]/30 rounded-full">
-              <span className="text-white text-[16px]">Total Experience: </span>
+              <span className="text-fg text-[16px]">Total Experience: </span>
               <span className="text-[#915EFF] font-bold text-[18px]">{totalExperience}</span>
             </div>
           </div>
@@ -181,7 +183,7 @@ const Experience = () => {
           {/* Total Experience Badge */}
           <div className="flex justify-center mt-4">
             <div className="px-6 py-3 bg-gradient-to-r from-[#915EFF]/20 to-[#00cea8]/20 border border-[#915EFF]/30 rounded-full">
-              <span className="text-white text-[16px]">Total Experience: </span>
+              <span className="text-fg text-[16px]">Total Experience: </span>
               <span className="text-[#915EFF] font-bold text-[18px]">{totalExperience}</span>
             </div>
           </div>

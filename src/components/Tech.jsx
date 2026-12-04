@@ -36,7 +36,7 @@ const Tech = () => {
                 />
               </div>
             )}
-            <p className="text-white font-bold text-center text-sm">
+            <p className="text-fg font-bold text-center text-sm">
               {technology.name}
             </p>
           </div>
@@ -49,7 +49,7 @@ const Tech = () => {
             key={group.title}
             className="bg-tertiary rounded-2xl p-6 border border-[#915EFF]/20"
           >
-            <h3 className="text-white font-bold text-[18px]">{group.title}</h3>
+            <h3 className="text-fg font-bold text-[18px]">{group.title}</h3>
             <div className="mt-4 flex flex-wrap gap-2">
               {group.items.map((item) => (
                 <span

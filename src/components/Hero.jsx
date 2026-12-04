@@ -14,6 +14,16 @@ const Hero = () => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
 
+  // Only load the heavy 3D scene on capable, desktop-sized screens.
+  const [use3D, setUse3D] = useState(false);
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 768px)").matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const lowMemory = navigator.deviceMemory && navigator.deviceMemory <= 2;
+    setUse3D(wide && !reduceMotion && !saveData && !lowMemory);
+  }, []);
+
   // Typing effect configuration
   const typingSpeed = 90; // ms per character
   const pauseDelay = 1400; // pause after finishing a word
@@ -39,7 +49,7 @@ const Hero = () => {
   return (
     <section className={`relative w-full min-h-screen lg:h-screen xl:h-auto mx-auto`}>
       <div
-        className={`lg:absolute inset-0 top-[100px] pt-[100px] lg:pt-0  max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5 relative z-10 pointer-events-none`}
+        className={`lg:absolute inset-0 top-[100px] pt-[100px] lg:pt-0  max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5 lg:z-10 lg:pointer-events-none`}
       >
         <div className="flex flex-col justify-center items-center mt-5">
           <div className="w-5 h-5 rounded-full bg-[#915EFF]" />
@@ -67,7 +77,7 @@ const Hero = () => {
             </span>
             &nbsp;– building fast, reliable products for 150+ hospitals.
           </p>
-          <p className="mt-3 text-secondary text-[15px] sm:text-[17px] max-w-2xl">
+          <p className="mt-3 text-secondary text-[15px] sm:text-[17px] max-w-md xl:max-w-2xl">
             3 years with React, Next.js and TypeScript. Open to remote and
             senior-track frontend roles.
           </p>
@@ -90,9 +100,23 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="w-full h-[250px] sm:h-[350px] md:h-[450px] lg:h-[650px]">
-        <ComputerCanvas />
-      </div>
+      {use3D ? (
+        <div className="w-full h-[250px] sm:h-[350px] md:h-[450px] lg:h-[650px] lg:translate-y-24 xl:translate-y-0 hero-fade-in">
+          <ComputerCanvas />
+        </div>
+      ) : (
+        // Lightweight still image for phones, slow connections and reduced-motion users
+        <div className="w-full flex justify-center px-4 pb-10 hero-fade-in">
+          <img
+            src="/hero-desk.jpg"
+            alt="A developer desk with a monitor showing code"
+            width="880"
+            height="340"
+            className="w-full max-w-3xl h-auto rounded-2xl"
+            fetchpriority="high"
+          />
+        </div>
+      )}
 
       <div className="absolute xs:bottom-10 bottom-32 w-full lg:flex justify-center items-center hidden ">
         <a href="#about">

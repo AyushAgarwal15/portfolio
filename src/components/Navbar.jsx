@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { styles } from "../styles";
 import { navLinks } from "../constants";
 import { logo, menu, close } from "../assets";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [active, setActive] = useState("");
@@ -89,10 +90,13 @@ const Navbar = () => {
 
   return (
     <nav
+      // Over the dark hero the nav always uses the dark palette; once the page
+      // scrolls it follows the chosen theme.
+      data-theme={scrolled ? undefined : "dark"}
       className={`${
         styles.paddingX
-      } w-full flex items-center py-5 fixed top-0 z-20 ${
-        scrolled ? "bg-primary" : "bg-transparent"
+      } w-full flex items-center py-5 fixed top-0 z-20 transition-colors duration-300 ${
+        scrolled ? "bg-primary/95 backdrop-blur border-b border-[#915EFF]/15" : "bg-transparent"
       }`}
     >
       <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
@@ -105,12 +109,12 @@ const Navbar = () => {
           }}
         >
           <img src={logo} alt="logo" className="w-9 h-9 object-contain" />
-          <p className="text-white text-[18px] font-bold cursor-pointer flex ">
-            Ayush Agarwal &nbsp;
+          <p className="text-fg text-[18px] font-bold cursor-pointer flex whitespace-nowrap">
+            Ayush Agarwal
           </p>
         </Link>
 
-        <ul className="list-none hidden lg:flex flex-row gap-10 items-center">
+        <ul className="list-none hidden xl:flex flex-row gap-10 items-center">
           {navLinks.map((nav) =>
             nav.id === "resume" ? (
               <a
@@ -142,25 +146,30 @@ const Navbar = () => {
               <li
                 key={nav.id}
                 className={`${
-                  active === nav.title ? "text-white" : "text-secondary"
-                } hover:text-white text-[18px] font-medium cursor-pointer`}
+                  active === nav.title ? "text-fg" : "text-secondary"
+                } hover:text-fg text-[18px] font-medium cursor-pointer`}
                 onClick={() => setActive(nav.title)}
               >
                 <a href={`#${nav.id}`}>{nav.title}</a>
               </li>
             )
           )}
+          <li className="list-none">
+            <ThemeToggle />
+          </li>
         </ul>
 
-        <div className="lg:hidden flex flex-1 justify-end items-center">
+        <div className="xl:hidden flex flex-1 justify-end items-center gap-3">
+          <ThemeToggle />
           <img
             src={toggle ? close : menu}
             alt="menu"
-            className="w-[28px] h-[28px] object-contain"
+            className="menu-icon w-[28px] h-[28px] object-contain cursor-pointer"
             onClick={() => setToggle(!toggle)}
           />
 
           <div
+            data-theme="dark"
             className={`${
               !toggle ? "hidden" : "flex"
             } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}

@@ -19,7 +19,7 @@ const HowIWork = () => (
           variants={fadeIn("up", "spring", index * 0.2, 0.6)}
           className="bg-tertiary rounded-2xl p-6 border border-[#915EFF]/20"
         >
-          <h3 className="text-white font-bold text-[20px]">{item.title}</h3>
+          <h3 className="text-fg font-bold text-[20px]">{item.title}</h3>
           <p className="mt-3 text-secondary text-[15px] leading-[26px]">
             {item.text}
           </p>

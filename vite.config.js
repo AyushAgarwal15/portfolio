@@ -7,11 +7,10 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // Keep the heavy 3D and animation libraries in their own chunks so the
-        // main bundle stays small and the 3D code loads on demand.
+        // The 3D canvases are loaded with dynamic import(), so Rollup splits
+        // Three.js into its own on-demand chunks. Only the animation library is
+        // pinned to a separate chunk (it is used on first paint).
         manualChunks: {
-          three: ['three'],
-          r3f: ['@react-three/fiber', '@react-three/drei'],
           motion: ['framer-motion'],
         },
       },

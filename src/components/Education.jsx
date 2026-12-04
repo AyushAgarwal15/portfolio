@@ -18,7 +18,7 @@ const EducationCard = () => {
         className="bg-tertiary p-8 rounded-2xl md:w-[800px] w-full mx-auto"
       >
         <div className="mt-1">
-          <h3 className="text-white font-bold text-[24px]">
+          <h3 className="text-fg font-bold text-[24px]">
             {education.degree}
           </h3>
           <p className="text-blue-300 text-[16px] font-semibold mt-2">
@@ -28,7 +28,7 @@ const EducationCard = () => {
 
         <div className="mt-4 flex justify-between items-center">
           <p className="text-secondary text-[16px]">{education.institution}</p>
-          <p className="text-white text-[14px] font-semibold">
+          <p className="text-fg text-[14px] font-semibold">
             {education.score}
           </p>
         </div>
