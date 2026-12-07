@@ -102,7 +102,6 @@ body {
 }
 
 /* White-glyph icons turn dark on the light theme */
-[data-theme="light"] .icon-invert-light { filter: invert(1); }
 
 
 /* Menu icons are white SVGs; darken them on the light navbar */

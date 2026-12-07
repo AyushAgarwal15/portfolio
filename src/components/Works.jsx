@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import Tilt from "react-parallax-tilt";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
@@ -34,13 +33,7 @@ const ProjectCard = ({
         viewport: { once: true },
       })}
     >
-      <Tilt
-        tiltMaxAngleX={45}
-        tiltMaxAngleY={45}
-        scale={1}
-        transitionSpeed={450}
-        className="bg-tertiary p-5 rounded-2xl w-full max-w-[380px]"
-      >
+      <div className="bg-tertiary p-5 rounded-2xl w-full max-w-[380px]">
         <div className="relative w-full h-[230px]">
           <img
             src={image}
@@ -111,7 +104,7 @@ const ProjectCard = ({
             </p>
           ))}
         </div>
-      </Tilt>
+      </div>
     </Wrapper>
   );
 };

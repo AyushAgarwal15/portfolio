@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import Tilt from "react-parallax-tilt";
 
 import { styles } from "../styles";
 import { education } from "../constants";
@@ -10,13 +9,7 @@ import { textVariant, fadeIn } from "../utils/motion";
 const EducationCard = () => {
   return (
     <motion.div variants={fadeIn("up", "spring", 0.5, 0.75)}>
-      <Tilt
-        tiltMaxAngleX={45}
-        tiltMaxAngleY={45}
-        scale={1}
-        transitionSpeed={450}
-        className="bg-tertiary p-8 rounded-2xl md:w-[800px] w-full mx-auto"
-      >
+      <div className="bg-tertiary p-8 rounded-2xl md:w-[800px] w-full mx-auto">
         <div className="mt-1">
           <h3 className="text-fg font-bold text-[24px]">
             {education.degree}
@@ -38,7 +31,7 @@ const EducationCard = () => {
             {education.duration}
           </p>
         </div>
-      </Tilt>
+      </div>
     </motion.div>
   );
 };

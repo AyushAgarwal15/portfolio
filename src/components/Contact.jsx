@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import Tilt from "react-parallax-tilt";
 
 import { styles } from "../styles";
 import { MenCanvas } from "./canvas";
@@ -203,13 +202,7 @@ const Contact = () => {
               <p className="text-red-500 text-lg">{errors.message}</p>
             )}
           </label>
-          <Tilt
-            tiltMaxAngleX={20}
-            tiltMaxAngleY={20}
-            scale={1}
-            transitionSpeed={450}
-            className="flex justify-end"
-          >
+          <div className="flex justify-end">
             {" "}
             <button
               type="submit"
@@ -217,7 +210,7 @@ const Contact = () => {
             >
               {loading ? "Sending..." : "Send"}
             </button>
-          </Tilt>
+          </div>
         </form>
       </motion.div>
 
