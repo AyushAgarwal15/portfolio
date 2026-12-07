@@ -62,31 +62,33 @@ const ProjectCard = ({
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          {slug && (
-            <Link
-              to={`/projects/${slug}`}
-              className="inline-flex items-center gap-1 rounded-full bg-[#915EFF] hover:opacity-90 text-white px-4 py-2 text-[14px] font-semibold"
-            >
-              Read case study <span aria-hidden="true">&rarr;</span>
-            </Link>
-          )}
-          <a
-            href={source_code_link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full border border-[#915EFF]/60 text-fg hover:bg-[#915EFF]/15 px-4 py-2 text-[14px] font-semibold"
-          >
-            GitHub
-          </a>
           <a
             href={live_link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full border border-[#915EFF]/60 text-fg hover:bg-[#915EFF]/15 px-4 py-2 text-[14px] font-semibold"
+            className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold transition-colors bg-[#915EFF] text-white border border-[#915EFF] hover:opacity-90"
           >
             Live demo
           </a>
+          <a
+            href={source_code_link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold transition-colors border border-[#915EFF]/60 text-fg hover:bg-[#915EFF] hover:border-[#915EFF] hover:text-white"
+          >
+            GitHub
+          </a>
         </div>
+        {slug && (
+          <div className="mt-2">
+            <Link
+              to={`/projects/${slug}`}
+              className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold transition-colors border border-[#915EFF]/60 text-fg hover:bg-[#915EFF] hover:border-[#915EFF] hover:text-white"
+            >
+              Read case study <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+        )}
 
         <div className="mt-4 flex flex-wrap gap-2">
           {tags.map((tag) => (
