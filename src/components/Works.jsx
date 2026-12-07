@@ -3,8 +3,6 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 import { styles } from "../styles";
-import { github } from "../assets";
-import { eye } from "../assets";
 import { SectionWrapper } from "../hoc";
 import { projects, worksText } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
@@ -45,28 +43,6 @@ const ProjectCard = ({
         <div className="mt-5">
           <div className="flex justify-between m-3 card-img_hover flex-wrap">
             <h3 className="text-fg font-bold text-[24px]">{name}</h3>
-            <div className="flex items-center gap-2">
-              <div
-                onClick={() => window.open(source_code_link, "_blank")}
-                className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-              >
-                <img
-                  src={github}
-                  alt="source code"
-                  className="w-1/2 h-1/2 object-contain"
-                />
-              </div>
-              <div
-                onClick={() => window.open(live_link, "_blank")}
-                className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-              >
-                <img
-                  src={eye}
-                  alt="live demo"
-                  className="w-9 h-9 object-contain pr-2"
-                />
-              </div>
-            </div>
           </div>
           {role && (
             <p className="mx-3 text-accent-text text-[12px] font-semibold uppercase tracking-wide">
@@ -85,14 +61,32 @@ const ProjectCard = ({
           )}
         </div>
 
-        {slug && (
-          <Link
-            to={`/projects/${slug}`}
-            className="mt-4 inline-flex items-center gap-1 text-accent-text hover:text-fg text-[14px] font-semibold"
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {slug && (
+            <Link
+              to={`/projects/${slug}`}
+              className="inline-flex items-center gap-1 rounded-full bg-[#915EFF] hover:opacity-90 text-white px-4 py-2 text-[14px] font-semibold"
+            >
+              Read case study <span aria-hidden="true">&rarr;</span>
+            </Link>
+          )}
+          <a
+            href={source_code_link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-full border border-[#915EFF]/60 text-fg hover:bg-[#915EFF]/15 px-4 py-2 text-[14px] font-semibold"
           >
-            Read the case study <span aria-hidden="true">&rarr;</span>
-          </Link>
-        )}
+            GitHub
+          </a>
+          <a
+            href={live_link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-full border border-[#915EFF]/60 text-fg hover:bg-[#915EFF]/15 px-4 py-2 text-[14px] font-semibold"
+          >
+            Live demo
+          </a>
+        </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
           {tags.map((tag) => (
